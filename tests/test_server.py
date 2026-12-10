@@ -677,8 +677,8 @@ class WelcomePageTests(unittest.TestCase):
     def test_deadline_on_the_welcome_page_is_the_real_one(self):
         page = (server.STATIC_DIR / "index.html").read_text(encoding="utf-8")
         closes = server.Ballot().closes_at.astimezone(timezone(timedelta(hours=1)))  # Budapest in December
-        self.assertEqual((closes.year, closes.month, closes.day, closes.hour, closes.minute), (2026, 12, 9, 23, 59))
-        self.assertIn("2026. december 9-én 23:59-ig", page)
+        self.assertEqual((closes.year, closes.month, closes.day, closes.hour, closes.minute), (2026, 12, 10, 23, 59))  # extended by a day from Dec 9
+        self.assertIn("2026. december 10-én 23:59-ig", page)
 
 
 class LocalPictureTests(ServerTest):
