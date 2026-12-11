@@ -598,8 +598,8 @@ td.real { color: var(--real); font-weight: 600; }
 .board .you { display: none; }
 @media (prefers-reduced-motion: reduce) { .contest-trophy { animation: none; } }
 
-/* Díjazottak admin: "Kész sorok elrejtése" switch, hides the rows whose real winner is set */
-.reveal-table.hide-decided tr.decided { display: none; }
+/* Díjazottak admin: "Kész sorok elrejtése" switch, hides the rows already shown to everyone */
+.reveal-table.hide-decided tr.shown { display: none; }
 .switch { display: inline-flex; align-items: center; gap: .6rem; margin: .25rem 0 .75rem; cursor: pointer; user-select: none; }
 .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .switch-track { position: relative; flex: none; width: 2.4rem; height: 1.35rem; border-radius: 999px; background: var(--border); transition: background .15s ease; }

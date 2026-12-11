@@ -684,13 +684,14 @@ class WelcomePageTests(unittest.TestCase):
 class HideDecidedSwitchTests(unittest.TestCase):
     """The admin's "Kész sorok elrejtése" switch on the Díjazottak admin page."""
 
-    def test_switch_hides_the_rows_with_a_real_winner(self):
+    def test_switch_hides_the_rows_shown_to_everyone(self):
         page = (server.STATIC_DIR / "index.html").read_text(encoding="utf-8")
         script = (server.STATIC_DIR / "app.js").read_text(encoding="utf-8")
         style = (server.STATIC_DIR / "style.css").read_text(encoding="utf-8")
         self.assertIn('id="hide-decided" role="switch"', page)
-        self.assertIn('decided ? " decided" : ""', script)  # a row whose real winner is set
-        self.assertIn(".reveal-table.hide-decided tr.decided { display: none; }", style)
+        self.assertIn('h("tr", { class: isShown ? "shown" : "" }', script)  # a row shown to everyone
+        self.assertIn(".reveal-table.hide-decided tr.shown { display: none; }", style)
+        self.assertNotIn("tr.decided", style)  # choosing the real winner alone hides nothing
 
     def test_rows_show_the_official_english_name(self):
         script = (server.STATIC_DIR / "app.js").read_text(encoding="utf-8")
