@@ -768,9 +768,9 @@ function renderReveal() {
   };
   const rows = state.ballot.categories.map((category) => {
     const isShown = shown.has(category.id);
-    const decided = state.summary.winners[category.id] !== undefined;
-    return h("tr", { class: `${isShown ? "shown" : ""}${decided ? " decided" : ""}` },
-      h("th", { scope: "row" }, category.name),
+    return h("tr", { class: isShown ? "shown" : "" },
+      // The official English name below, small: easier to find the category during the gala
+      h("th", { scope: "row" }, category.name, h("small", { class: "original-name" }, category.original)),
       realSelect(category),
       cell(category, "predict"), cell(category, "pick"),
       h("td", { class: "reveal-action" }, h("button", {
@@ -785,15 +785,16 @@ function renderReveal() {
   applyHideDecided();
 }
 
-// "Kész sorok elrejtése": hides the categories whose real winner is already set. Only on the admin's own screen,
+// "Kész sorok elrejtése": hides the categories already shown to everyone ("Mutatás mindenkinek"); choosing the real
+// winner alone does not hide a row. Only on the admin's own screen,
 // remembered in this browser.
 const HIDE_DECIDED_KEY = "imbul-awards.hide-decided";
 
 function applyHideDecided() {
   const hide = $("hide-decided").checked;
-  const decided = Object.keys(state.summary.winners).length;
+  const done = state.summary.revealed.length;
   $("reveal-table").classList.toggle("hide-decided", hide);
-  $("hide-decided-count").textContent = `(${decided} / ${state.ballot.categories.length}${hide && decided ? " elrejtve" : ""})`;
+  $("hide-decided-count").textContent = `(${done} / ${state.ballot.categories.length}${hide && done ? " elrejtve" : ""})`;
 }
 
 function setupHideDecided() {
