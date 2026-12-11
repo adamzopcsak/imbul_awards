@@ -309,6 +309,18 @@ select, input {
   min-width: 0;
 }
 select { color-scheme: dark; }
+/* Our own arrow, with room to the right edge (the native one sits on the border). Drawn with gradients: the CSP
+   allows no data: images. */
+select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 1.05rem) 55%, calc(100% - .75rem) 55%;
+  background-size: .3rem .3rem;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
 .voter-head { margin-bottom: .75rem; }
 
 .scores { padding-left: 1.5rem; display: grid; gap: 10px; }
@@ -519,7 +531,7 @@ button.revoke:hover { color: var(--red); border-color: var(--red); filter: none;
   .legend { flex-direction: column; align-items: flex-start; width: fit-content; margin-inline: auto; }
 }
 td.real { color: var(--real); font-weight: 600; }
-.real-select { max-width: 220px; font-size: .85rem; }
+.real-select { width: 220px; max-width: 100%; font-size: .85rem; }  /* the same width in every row */
 .reveal-table td.has-real .real-select { border-color: var(--real); color: var(--real); }
 
 /* Landscape pictures (Steam headers): whole, over a blurred, darkened copy that fills the card */
