@@ -681,6 +681,18 @@ class WelcomePageTests(unittest.TestCase):
         self.assertIn("2026. december 10-én 23:59-ig", page)
 
 
+class HideDecidedSwitchTests(unittest.TestCase):
+    """The admin's "Kész sorok elrejtése" switch on the Díjazottak admin page."""
+
+    def test_switch_hides_the_rows_with_a_real_winner(self):
+        page = (server.STATIC_DIR / "index.html").read_text(encoding="utf-8")
+        script = (server.STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        style = (server.STATIC_DIR / "style.css").read_text(encoding="utf-8")
+        self.assertIn('id="hide-decided" role="switch"', page)
+        self.assertIn('decided ? " decided" : ""', script)  # a row whose real winner is set
+        self.assertIn(".reveal-table.hide-decided tr.decided { display: none; }", style)
+
+
 class LocalPictureTests(ServerTest):
     def test_pictures_are_served_and_kept(self):
         response, body = self.request("GET", "/img/2026/gta6.jpg")
