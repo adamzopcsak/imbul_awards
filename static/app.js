@@ -768,7 +768,8 @@ function renderReveal() {
   };
   const rows = state.ballot.categories.map((category) => {
     const isShown = shown.has(category.id);
-    return h("tr", { class: isShown ? "shown" : "" },
+    const decided = state.summary.winners[category.id] !== undefined;
+    return h("tr", { class: `${isShown ? "shown" : ""}${decided ? " decided" : ""}` },
       h("th", { scope: "row" }, category.name),
       realSelect(category),
       cell(category, "predict"), cell(category, "pick"),
@@ -781,6 +782,27 @@ function renderReveal() {
   $("reveal-table").replaceChildren(
     h("thead", {}, h("tr", {}, h("th", {}, "Kategória"), h("th", {}, "⭐ A gálán nyert"), h("th", {}, "🔮 Imbul tippje"), h("th", {}, "🏆 Imbul-díj"), h("th", {}, "Imbul eredmény"))),
     h("tbody", {}, ...rows));
+  applyHideDecided();
+}
+
+// "Kész sorok elrejtése": hides the categories whose real winner is already set. Only on the admin's own screen,
+// remembered in this browser.
+const HIDE_DECIDED_KEY = "imbul-awards.hide-decided";
+
+function applyHideDecided() {
+  const hide = $("hide-decided").checked;
+  const decided = Object.keys(state.summary.winners).length;
+  $("reveal-table").classList.toggle("hide-decided", hide);
+  $("hide-decided-count").textContent = `(${decided} / ${state.ballot.categories.length}${hide && decided ? " elrejtve" : ""})`;
+}
+
+function setupHideDecided() {
+  const box = $("hide-decided");
+  try { box.checked = localStorage.getItem(HIDE_DECIDED_KEY) === "1"; } catch (error) { /* storage blocked */ }
+  box.addEventListener("change", () => {
+    try { localStorage.setItem(HIDE_DECIDED_KEY, box.checked ? "1" : "0"); } catch (error) { /* storage blocked */ }
+    if (state.summary) applyHideDecided();
+  });
 }
 
 async function setRevealed(category, shown) {
@@ -964,6 +986,7 @@ $("logout").addEventListener("click", async () => {
   await api("logout", { method: "POST", body: {} }).catch(() => null);
   location.href = location.pathname;
 });
+setupHideDecided();
 $("grant-everyone").addEventListener("click", () => setEveryone(true));
 $("revoke-everyone").addEventListener("click", () => setEveryone(false));
 $("grant-form").addEventListener("submit", async (event) => {

@@ -309,6 +309,18 @@ select, input {
   min-width: 0;
 }
 select { color-scheme: dark; }
+/* Our own arrow, with room to the right edge (the native one sits on the border). Drawn with gradients: the CSP
+   allows no data: images. */
+select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 1.05rem) 55%, calc(100% - .75rem) 55%;
+  background-size: .3rem .3rem;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
 .voter-head { margin-bottom: .75rem; }
 
 .scores { padding-left: 1.5rem; display: grid; gap: 10px; }
@@ -519,7 +531,7 @@ button.revoke:hover { color: var(--red); border-color: var(--red); filter: none;
   .legend { flex-direction: column; align-items: flex-start; width: fit-content; margin-inline: auto; }
 }
 td.real { color: var(--real); font-weight: 600; }
-.real-select { max-width: 220px; font-size: .85rem; }
+.real-select { width: 220px; max-width: 100%; font-size: .85rem; }  /* the same width in every row */
 .reveal-table td.has-real .real-select { border-color: var(--real); color: var(--real); }
 
 /* Landscape pictures (Steam headers): whole, over a blurred, darkened copy that fills the card */
@@ -584,3 +596,13 @@ td.real { color: var(--real); font-weight: 600; }
 .board-place { width: 2.2rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
 .board .you { display: none; }
 @media (prefers-reduced-motion: reduce) { .contest-trophy { animation: none; } }
+
+/* Díjazottak admin: "Kész sorok elrejtése" switch, hides the rows whose real winner is set */
+.reveal-table.hide-decided tr.decided { display: none; }
+.switch { display: inline-flex; align-items: center; gap: .6rem; margin: .25rem 0 .75rem; cursor: pointer; user-select: none; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch-track { position: relative; flex: none; width: 2.4rem; height: 1.35rem; border-radius: 999px; background: var(--border); transition: background .15s ease; }
+.switch-track::after { content: ""; position: absolute; top: .175rem; left: .175rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--fg); transition: transform .15s ease; }
+.switch input:checked + .switch-track { background: var(--real); }
+.switch input:checked + .switch-track::after { transform: translateX(1.05rem); }
+.switch input:focus-visible + .switch-track { outline: 2px solid var(--accent); outline-offset: 2px; }
