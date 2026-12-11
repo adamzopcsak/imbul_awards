@@ -474,6 +474,7 @@ button.revoke:hover { color: var(--red); border-color: var(--red); filter: none;
 .reveal-table tr.shown th::before { content: "🏆 "; }
 .reveal-table tr.shown { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .reveal-action { text-align: right; white-space: nowrap; }
+.reveal-table th .original-name { display: block; margin-top: .15rem; font-size: .75rem; font-weight: 400; color: var(--muted); }
 
 /* The real winner at The Game Awards: teal, set apart from the Imbul result (gold) */
 :root { --real: #4fd1c5; }

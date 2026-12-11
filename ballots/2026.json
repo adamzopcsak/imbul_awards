@@ -34,7 +34,7 @@
    ["Mouse: P.I. For Hire", "Fumi / PlaySide", "img/2026/mouse_pi_for_hire.jpg"],
    ["Phantom Blade Zero", "S-GAME", "img/2026/phantom_blade_zero.jpg"],
    ["The Legend of Zelda: Ocarina of Time", "Nintendo", "img/2026/zelda_ocarinaoftime.jpg"]]},
-  {"id": "music", "name": "Legjobb zene", "original": "Best Score & Music", "nominees": [
+  {"id": "music", "name": "Legjobb zene", "original": "Best Score and Music", "nominees": [
    ["Ace Combat 8: Wings of Theve", "Bandai Namco Aces / Bandai Namco", "img/2026/ace_combat_8.jpg"],
    ["Grand Theft Auto VI", "Rockstar Games", "img/2026/gta6.jpg"],
    ["Mixtape", "Beethoven & Dinosaur / Annapurna", "img/2026/mixtape.jpg"],
@@ -89,7 +89,7 @@
    ["Neverness to Everness", "Hotta Studio / Perfect World Games", "img/2026/netherness_to_everness.jpg"],
    ["Pokémon Champions", "The Pokémon Works / The Pokémon Company", "img/2026/pokemon_champions.jpg"],
    ["Where Winds Meet", "Everstone Studio / NetEase Games", "img/2026/where_winds_meet.jpg"]]},
-  {"id": "vr", "name": "Legjobb VR/AR játék", "original": "Best VR/AR Game", "nominees": [
+  {"id": "vr", "name": "Legjobb VR/AR játék", "original": "Best VR / AR Game", "nominees": [
    ["Forefront", "Triangle Factory", "img/2026/forefront.jpg"],
    ["Into the Radius 2", "CM Immersive", "img/2026/into_the_radius.jpg"],
    ["Little Nightmares VR: Altered Echoes", "ICONIK / Bandai Namco", "img/2026/little_nightmares_vr.jpg"],
@@ -101,14 +101,14 @@
    ["Onimusha: Way of the Sword", "Capcom", "img/2026/onimusha.jpg"],
    ["Phantom Blade Zero", "S-GAME", "img/2026/phantom_blade_zero.jpg"],
    ["Saros", "Housemarque / Sony Interactive", "img/2026/saros.jpg"]]},
-  {"id": "action-adventure", "name": "Legjobb akció-kalandjáték", "original": "Best Action/Adventure Game", "nominees": [
+  {"id": "action-adventure", "name": "Legjobb akció-kalandjáték", "original": "Best Action / Adventure Game", "nominees": [
    ["007 First Light", "IO Interactive", "img/2026/007_first_light.jpg"],
    ["Control Resonant", "Remedy / Annapurna", "img/2026/control_resonant.jpg"],
    ["Grand Theft Auto VI", "Rockstar Games", "img/2026/gta6.jpg"],
    ["Pragmata", "Capcom", "img/2026/pragamata.jpg"],
    ["Resident Evil Requiem", "Capcom", "img/2026/resident_evil_requiem.jpg"],
    ["The Legend of Zelda: Ocarina of Time", "Nintendo", "img/2026/zelda_ocarinaoftime.jpg"]]},
-  {"id": "rpg", "name": "Legjobb szerepjáték", "original": "Best RPG", "nominees": [
+  {"id": "rpg", "name": "Legjobb szerepjáték", "original": "Best Role Playing Game", "nominees": [
    ["Final Fantasy Resonance", "Lancarse / Square Enix", "img/2026/final_fantasy_resonance.jpg"],
    ["Fire Emblem Fortune's Weave", "Intelligent Systems / Nintendo", "img/2026/fire_emblem_fortunes_weave.jpg"],
    ["Monster Hunter Stories 3: Twisted Reflection", "Capcom", "img/2026/monster_hunter_stories_3.jpg"],
@@ -126,13 +126,13 @@
    ["Nintendo Switch Sports Resort", "Nintendo", "img/2026/nintendo_switch_sports.jpg"],
    ["Pokémon Pokopia", "Game Freak / Omega Force / Nintendo", "img/2026/pokemon_pokoipa.jpg"],
    ["Yoshi and the Mysterious Book", "Good-Feel / Nintendo", "img/2026/yoshi_mysterious.jpg"]]},
-  {"id": "sim-strategy", "name": "Legjobb szimulátor/stratégia", "original": "Best Sim/Strategy Game", "nominees": [
+  {"id": "sim-strategy", "name": "Legjobb szimulátor/stratégia", "original": "Best Sim / Strategy Game", "nominees": [
    ["Mewgenics", "Edmund McMillen és Tyler Glaiel", "img/2026/mewgenics.jpg"],
    ["Planet Zoo 2", "Frontier Developments", "img/2026/planet_zoo_2.jpg"],
    ["Pokémon Pokopia", "Game Freak / Omega Force / Nintendo", "img/2026/pokemon_pokoipa.jpg"],
    ["Slay the Spire 2", "Mega Crit", "img/2026/slay_the_spire_2.jpg"],
    ["Star Wars Zero Company", "Bit Reactor / Electronic Arts", "img/2026/star_wars_zero_company.jpg"]]},
-  {"id": "sports-racing", "name": "Legjobb sport/autóverseny", "original": "Best Sports/Racing Game", "nominees": [
+  {"id": "sports-racing", "name": "Legjobb sport/autóverseny", "original": "Best Sports / Racing Game", "nominees": [
    ["EA Sports FC 27", "EA Vancouver / EA Romania / EA Sports", "img/2026/easports_fc27.jpg"],
    ["Forza Horizon 6", "Playground Games / Xbox Game Studios", "img/2026/forza_horizon-6.jpg"],
    ["Nintendo Switch Sports Resort", "Nintendo", "img/2026/nintendo_switch_sports.jpg"],

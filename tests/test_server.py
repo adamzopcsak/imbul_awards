@@ -692,6 +692,10 @@ class HideDecidedSwitchTests(unittest.TestCase):
         self.assertIn('decided ? " decided" : ""', script)  # a row whose real winner is set
         self.assertIn(".reveal-table.hide-decided tr.decided { display: none; }", style)
 
+    def test_rows_show_the_official_english_name(self):
+        script = (server.STATIC_DIR / "app.js").read_text(encoding="utf-8")
+        self.assertIn('h("small", { class: "original-name" }, category.original)', script)
+
 
 class LocalPictureTests(ServerTest):
     def test_pictures_are_served_and_kept(self):

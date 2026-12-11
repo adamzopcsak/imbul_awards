@@ -770,7 +770,8 @@ function renderReveal() {
     const isShown = shown.has(category.id);
     const decided = state.summary.winners[category.id] !== undefined;
     return h("tr", { class: `${isShown ? "shown" : ""}${decided ? " decided" : ""}` },
-      h("th", { scope: "row" }, category.name),
+      // The official English name below, small: easier to find the category during the gala
+      h("th", { scope: "row" }, category.name, h("small", { class: "original-name" }, category.original)),
       realSelect(category),
       cell(category, "predict"), cell(category, "pick"),
       h("td", { class: "reveal-action" }, h("button", {
