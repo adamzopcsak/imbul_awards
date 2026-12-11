@@ -65,6 +65,11 @@ the years is converted at the first start: its data becomes 2026's.
 `scripts/fetch_images.py` for the new pictures, and deploy. The yagi.hu hub's reveal (`/hamarosan/2.json`) follows the
 current year's `opensAt`.
 
+Every category of the year goes in, **Players' Voice** included (the user's decision, 2026-12-11: 2026 left it out by
+mistake). It is the 100% fan-voted award, its nominees narrowed down in rounds, so its final list may come out later
+than the others': add it as soon as it is final, before voting opens if possible. Take the English category names
+from the official list, as written there (e.g. "Best Score and Music", "Best Role Playing Game", "Best VR / AR Game").
+
 ## Who can get in
 
 Login is with Discord (OAuth2, `identify` scope only). Only these people get in:
